@@ -1,0 +1,28 @@
+/* RONCE Design Tokens — v1.0 */
+:root {
+  --ronce-navy: #142B3A;
+  --ronce-teal: #107B72;
+  --ronce-mint: #56D2BD;
+  --ronce-amber: #EAA35F;
+  --ronce-canvas: #F5F8F7;
+  --ronce-surface: #FFFFFF;
+  --ronce-text: #263640;
+  --ronce-muted: #667780;
+  --ronce-border: #DCE5E3;
+  --ronce-success: #247A56;
+  --ronce-warning: #B66A1C;
+  --ronce-danger: #B44747;
+  --ronce-info: #306E9B;
+  --ronce-font-sans: "Geist", "Inter", system-ui, sans-serif;
+  --ronce-font-mono: "Geist Mono", "SFMono-Regular", monospace;
+  --ronce-radius-sm: 6px;
+  --ronce-radius-md: 10px;
+  --ronce-radius-lg: 16px;
+  --ronce-radius-xl: 24px;
+  --ronce-space-1: 4px;
+  --ronce-space-2: 8px;
+  --ronce-space-3: 12px;
+  --ronce-space-4: 16px;
+  --ronce-space-6: 24px;
+  --ronce-space-8: 32px;
+}

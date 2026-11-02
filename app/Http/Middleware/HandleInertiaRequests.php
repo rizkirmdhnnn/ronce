@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\WorkspaceContext;
+use App\Services\WorkspacePermission;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -10,37 +12,69 @@ class HandleInertiaRequests extends Middleware
     /**
      * The root template that's loaded on the first page visit.
      *
-     * @see https://inertiajs.com/server-side-setup#root-template
-     *
      * @var string
      */
     protected $rootView = 'app';
 
-    /**
-     * Determines the current asset version.
-     *
-     * @see https://inertiajs.com/asset-versioning
-     */
     public function version(Request $request): ?string
     {
         return parent::version($request);
     }
 
     /**
-     * Define the props that are shared by default.
-     *
-     * @see https://inertiajs.com/shared-data
-     *
      * @return array<string, mixed>
      */
     public function share(Request $request): array
     {
+        // Always resolve identities by their explicit guard. Customer routes
+        // set the customer guard as the default for the request; relying on
+        // Request::user() here would mix global customer identity with staff.
+        $user = $request->user('web');
+        $context = app(WorkspaceContext::class);
+        $workspace = $context->workspace();
+        $membership = $context->membership();
+        $permissions = app(WorkspacePermission::class);
+
+        $workspaces = [];
+
+        if ($user !== null) {
+            $workspaces = $user->workspaceMemberships()
+                ->with('workspace')
+                ->where('status', 'ACTIVE')
+                ->get()
+                ->filter(fn ($item) => $item->workspace !== null)
+                ->map(fn ($item) => [
+                    'id' => $item->workspace->id,
+                    'name' => $item->workspace->name,
+                    'slug' => $item->workspace->slug,
+                    'role' => $item->role->value,
+                    'role_label' => $item->role->label(),
+                ])
+                ->values()
+                ->all();
+        }
+
+        $customer = $request->user('customer');
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
+                'customer' => $customer,
             ],
+            'currentWorkspace' => $workspace !== null ? [
+                'id' => $workspace->id,
+                'name' => $workspace->name,
+                'slug' => $workspace->slug,
+                'timezone' => $workspace->timezone,
+                'currency' => $workspace->currency,
+                'brand_color' => $workspace->brand_color,
+                'role' => $membership?->role->value,
+                'role_label' => $membership?->role->label(),
+            ] : null,
+            'permissions' => $workspace !== null ? $permissions->capabilitiesFor($membership) : [],
+            'workspaces' => $workspaces,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

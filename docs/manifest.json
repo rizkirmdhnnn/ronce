@@ -1,0 +1,25 @@
+{
+  "package": "Service Business OS — Development Handoff Pack",
+  "version": "0.1",
+  "date": "2026-11-02",
+  "files": [
+    "00_START_HERE.md",
+    "01_PRODUCT_BRIEF.md",
+    "02_PRD.md",
+    "03_DOMAIN_MODEL.md",
+    "04_WORKSPACE_IDENTITY_RBAC.md",
+    "05_BOOKING_ENGINE_SPEC.md",
+    "06_CUSTOMER_EXPERIENCE.md",
+    "07_BUSINESS_CONSOLE_SPEC.md",
+    "08_API_CONTRACT.md",
+    "09_ARCHITECTURE_ADR.md",
+    "10_SECURITY_PRIVACY.md",
+    "11_INTEGRATIONS.md",
+    "12_QA_ACCEPTANCE_TESTS.md",
+    "13_DEVOPS_RELEASE_RUNBOOK.md",
+    "14_IMPLEMENTATION_PLAN.md",
+    "15_DECISION_LOG_AND_OPEN_QUESTIONS.md",
+    "16_MASTER_AGENT_PROMPT.md"
+  ],
+  "note": "Markdown source-of-truth documents for AI-assisted development. Start with 00_START_HERE.md and use 16_MASTER_AGENT_PROMPT.md as the single coordinator prompt."
+}

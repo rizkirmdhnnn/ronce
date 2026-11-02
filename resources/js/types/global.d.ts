@@ -1,4 +1,4 @@
-import type { Auth } from '@/types/auth';
+import type { Auth, CurrentWorkspace, WorkspaceSummary } from '@/types';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -12,6 +12,9 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            currentWorkspace: CurrentWorkspace | null;
+            workspaces: WorkspaceSummary[];
+            permissions: string[];
             [key: string]: unknown;
         };
     }

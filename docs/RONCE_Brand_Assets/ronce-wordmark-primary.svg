@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="130" viewBox="0 0 520 130">
+<g transform="translate(4,12) scale(0.92)">
+<path d="M22 72 C37 72 38 31 60 31 C82 31 83 72 98 72" fill="none" stroke="#107B72" stroke-width="9" stroke-linecap="round"/>
+<circle cx="18" cy="72" r="10" fill="#107B72"/>
+<circle cx="60" cy="31" r="10" fill="#56D2BD"/>
+<circle cx="102" cy="72" r="10" fill="#107B72"/>
+</g>
+<text x="140" y="91" fill="#142B3A" font-family="Inter, Geist, Arial, sans-serif" font-size="75" font-weight="650" letter-spacing="-5">ronce</text>
+<circle cx="376" cy="89" r="5.5" fill="#107B72"/>
+</svg>

@@ -75,5 +75,5 @@ First working MVP.
 - Activity log across membership, service, inquiry, quotation, booking, job,
   invoice, payment and customer-link actions.
 
-[Unreleased]: https://github.com/<your-org>/ronce/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/<your-org>/ronce/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rizkirmdhnnn/ronce/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/rizkirmdhnnn/ronce/releases/tag/v0.1.0

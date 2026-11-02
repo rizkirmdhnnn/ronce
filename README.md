@@ -169,7 +169,7 @@ Laravel services and policies.
 ### 1. Clone and install dependencies
 
 ```bash
-git clone https://github.com/<your-org>/ronce.git
+git clone https://github.com/rizkirmdhnnn/ronce.git
 cd ronce
 
 composer install

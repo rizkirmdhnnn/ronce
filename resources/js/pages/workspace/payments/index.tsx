@@ -2,10 +2,12 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Wallet } from 'lucide-react';
 
 import { EmptyState } from '@/components/empty-state';
+import AlertError from '@/components/alert-error';
 import { PageHeader } from '@/components/page-header';
 import { StatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { formatDate, formatMoney } from '@/lib/format';
+import { usePageErrors } from '@/hooks/use-page-errors';
 import type { CurrentWorkspace } from '@/types';
 
 type PaymentRow = {
@@ -41,6 +43,7 @@ export default function PaymentsIndex({
         currentWorkspace: CurrentWorkspace;
     };
     const base = `/w/${currentWorkspace.slug}`;
+    const pageErrors = usePageErrors();
 
     const verify = (id: number) => {
         if (
@@ -75,6 +78,12 @@ export default function PaymentsIndex({
                     title="Pembayaran"
                     description="Pembayaran manual dicatat sebagai pending sampai diverifikasi. Hanya pembayaran terverifikasi yang mengurangi tagihan."
                 />
+                {pageErrors.length > 0 && (
+                    <AlertError
+                        errors={pageErrors}
+                        title="Tindakan tidak dapat diproses"
+                    />
+                )}
 
                 <section className="rounded-xl border border-border bg-white shadow-sm">
                     <div className="border-b border-border/70 px-5 py-4">

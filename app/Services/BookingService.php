@@ -89,8 +89,9 @@ class BookingService
         ?string $endTime,
         string $reason,
         User $actor,
+        ?string $endDate = null,
     ): Booking {
-        return DB::transaction(function () use ($booking, $date, $startTime, $endTime, $reason, $actor) {
+        return DB::transaction(function () use ($booking, $date, $startTime, $endTime, $reason, $actor, $endDate) {
             $booking = Booking::query()->lockForUpdate()->findOrFail($booking->id);
 
             if (in_array($booking->status, [BookingStatus::Cancelled, BookingStatus::Rejected, BookingStatus::Completed], true)) {
@@ -101,6 +102,7 @@ class BookingService
 
             $previous = [
                 'local_date' => $booking->local_date?->toDateString(),
+                'local_end_date' => $booking->local_end_date?->toDateString(),
                 'local_start_time' => $booking->local_start_time,
                 'local_end_time' => $booking->local_end_time,
                 'reason' => $reason,
@@ -139,6 +141,12 @@ class BookingService
             } else {
                 $updates['start_at'] = null;
                 $updates['end_at'] = null;
+
+                // Event bookings keep an optional end date. Keep it coherent
+                // with the new start date instead of leaving a stale range.
+                $updates['local_end_date'] = $endDate !== null && $endDate >= $date
+                    ? $endDate
+                    : $date;
             }
 
             $booking->update($updates);

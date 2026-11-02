@@ -121,6 +121,7 @@ class BookingController extends Controller
 
         $data = $request->validate([
             'local_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'local_end_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:local_date'],
             'local_start_time' => ['nullable', 'date_format:H:i'],
             'local_end_time' => ['nullable', 'date_format:H:i', 'after:local_start_time'],
             'reason' => ['required', 'string', 'max:1000'],
@@ -133,6 +134,7 @@ class BookingController extends Controller
             $data['local_end_time'] ?? null,
             $data['reason'],
             $request->user('web'),
+            $data['local_end_date'] ?? null,
         );
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Jadwal booking diperbarui.']);

@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { CheckCircle2, Circle, ExternalLink, Plus, Trash2 } from 'lucide-react';
 
+import AlertError from '@/components/alert-error';
 import { PageHeader } from '@/components/page-header';
 import { Panel } from '@/components/panel';
 import { StatusBadge } from '@/components/status-badge';
@@ -8,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
+import { usePageErrors } from '@/hooks/use-page-errors';
 import type { CurrentWorkspace } from '@/types';
 
 export default function JobShow({
@@ -90,6 +92,7 @@ export default function JobShow({
         permissions: string[];
     };
     const base = `/w/${currentWorkspace.slug}`;
+    const pageErrors = usePageErrors();
     const canTask = permissions.some((permission) =>
         ['job.task.update', '*'].includes(permission),
     );
@@ -208,6 +211,12 @@ export default function JobShow({
                         </>
                     }
                 />
+                {pageErrors.length > 0 && (
+                    <AlertError
+                        errors={pageErrors}
+                        title="Tindakan tidak dapat diproses"
+                    />
+                )}
 
                 <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
                     <div className="space-y-6">

@@ -222,8 +222,17 @@ export function CustomerRequestView({
                             Detail permintaan
                         </p>
                         <dl className="mt-3 space-y-2 text-sm">
-                            {Object.entries(request.answers).map(
-                                ([key, value]) => (
+                            {Object.entries(request.answers)
+                                .filter(
+                                    ([, value]) =>
+                                        value !== null &&
+                                        value !== undefined &&
+                                        !(
+                                            typeof value === 'string' &&
+                                            value.trim() === ''
+                                        ),
+                                )
+                                .map(([key, value]) => (
                                     <div
                                         key={key}
                                         className="grid gap-1 sm:grid-cols-[160px_1fr]"
@@ -235,8 +244,7 @@ export function CustomerRequestView({
                                             {String(value)}
                                         </dd>
                                     </div>
-                                ),
-                            )}
+                                ))}
                         </dl>
                     </div>
                 )}

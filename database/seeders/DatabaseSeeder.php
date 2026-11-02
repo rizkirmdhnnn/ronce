@@ -20,6 +20,7 @@ use App\Enums\SubscriptionStatus;
 use App\Models\AvailabilityRule;
 use App\Models\Booking;
 use App\Models\CustomerAccount;
+use App\Models\DocumentSequence;
 use App\Models\Inquiry;
 use App\Models\Invoice;
 use App\Models\Job;
@@ -39,6 +40,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            $this->command->error(
+                'DatabaseSeeder membuat akun demo dengan kata sandi yang diketahui publik. '
+                .'Seeder ini tidak dijalankan di production.'
+            );
+
+            return;
+        }
+
         DB::transaction(function () {
             $owner = $this->user('Rizki Ramadhan', 'owner@ronce.test');
             $admin = $this->user('Nadia Putri', 'admin@ronce.test');
@@ -459,11 +469,41 @@ class DatabaseSeeder extends Seeder
                 ['quantity' => 1, 'unit_price_minor' => 7000000, 'total_minor' => 7000000, 'sort_order' => 1],
             );
 
+            $this->syncSequences($workspace);
+
             $this->command->info('Demo login: owner@ronce.test / password');
             $this->command->info('Customer login: customer@example.test / password');
             $this->command->info('Public page: '.route('public.business', ['workspace' => $workspace->slug]));
             $this->command->info('Workspace: '.route('workspace.dashboard', ['workspace' => $workspace->slug]));
         });
+    }
+
+    /**
+     * Align the document counters with the references written by this seeder.
+     *
+     * The demo records are inserted with fixed references, so without this the
+     * counter stays at zero and the next public submission collides with
+     * `REQ-2026-000001` and fails with a 500.
+     */
+    protected function syncSequences(Workspace $workspace): void
+    {
+        $year = now()->year;
+
+        $counters = [
+            'inquiry' => $workspace->inquiries()->count(),
+            'quotation' => $workspace->quotations()->count(),
+            'booking' => $workspace->bookings()->count(),
+            'job' => $workspace->jobs()->count(),
+            'invoice' => $workspace->invoices()->count(),
+            'payment' => $workspace->payments()->count(),
+        ];
+
+        foreach ($counters as $type => $count) {
+            DocumentSequence::query()->updateOrCreate(
+                ['workspace_id' => $workspace->id, 'key' => "{$type}:{$year}"],
+                ['last_number' => $count],
+            );
+        }
     }
 
     protected function user(string $name, string $email): User

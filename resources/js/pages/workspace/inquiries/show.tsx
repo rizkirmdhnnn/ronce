@@ -138,9 +138,12 @@ export default function InquiryShow({
         typeof snapshot.name === 'string'
             ? snapshot.name
             : (inquiry.service?.name ?? 'Layanan');
-    const canQuoteNow = !['CONVERTED', 'CANCELLED', 'EXPIRED'].includes(
-        inquiry.status,
-    );
+    const canQuoteNow = ![
+        'REJECTED',
+        'CONVERTED',
+        'CANCELLED',
+        'EXPIRED',
+    ].includes(inquiry.status);
 
     return (
         <>
@@ -204,24 +207,33 @@ export default function InquiryShow({
                                             Jawaban formulir
                                         </p>
                                         <dl className="space-y-2">
-                                            {Object.entries(
-                                                inquiry.answers,
-                                            ).map(([key, value]) => (
-                                                <div
-                                                    key={key}
-                                                    className="grid gap-1 text-sm sm:grid-cols-[160px_1fr]"
-                                                >
-                                                    <dt className="text-muted-foreground">
-                                                        {key.replaceAll(
-                                                            '_',
-                                                            ' ',
-                                                        )}
-                                                    </dt>
-                                                    <dd className="whitespace-pre-wrap">
-                                                        {String(value)}
-                                                    </dd>
-                                                </div>
-                                            ))}
+                                            {Object.entries(inquiry.answers)
+                                                .filter(
+                                                    ([, value]) =>
+                                                        value !== null &&
+                                                        value !== undefined &&
+                                                        !(
+                                                            typeof value ===
+                                                                'string' &&
+                                                            value.trim() === ''
+                                                        ),
+                                                )
+                                                .map(([key, value]) => (
+                                                    <div
+                                                        key={key}
+                                                        className="grid gap-1 text-sm sm:grid-cols-[160px_1fr]"
+                                                    >
+                                                        <dt className="text-muted-foreground">
+                                                            {key.replaceAll(
+                                                                '_',
+                                                                ' ',
+                                                            )}
+                                                        </dt>
+                                                        <dd className="whitespace-pre-wrap">
+                                                            {String(value)}
+                                                        </dd>
+                                                    </div>
+                                                ))}
                                         </dl>
                                     </div>
                                 )}

@@ -3,6 +3,7 @@ import { BriefcaseBusiness, ReceiptText } from 'lucide-react';
 import { useState } from 'react';
 
 import { PageHeader } from '@/components/page-header';
+import AlertError from '@/components/alert-error';
 import { Panel } from '@/components/panel';
 import { StatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import {
     formatMoney,
     todayISO,
 } from '@/lib/format';
+import { usePageErrors } from '@/hooks/use-page-errors';
 import type { CurrentWorkspace } from '@/types';
 
 export default function BookingShow({
@@ -85,10 +87,12 @@ export default function BookingShow({
     const base = `/w/${currentWorkspace.slug}`;
     const can = (capability: string) =>
         permissions.includes('*') || permissions.includes(capability);
+    const pageErrors = usePageErrors();
 
     const [showReschedule, setShowReschedule] = useState(false);
     const rescheduleForm = useForm({
         local_date: booking.local_date ?? todayISO(),
+        local_end_date: booking.local_end_date ?? '',
         local_start_time: booking.local_start_time ?? '',
         local_end_time: booking.local_end_time ?? '',
         reason: '',
@@ -196,7 +200,12 @@ export default function BookingShow({
                         </>
                     }
                 />
-
+                {pageErrors.length > 0 && (
+                    <AlertError
+                        errors={pageErrors}
+                        title="Tindakan tidak dapat diproses"
+                    />
+                )}
                 <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
                     <div className="space-y-6">
                         <Panel title="Detail reservasi">
@@ -285,6 +294,30 @@ export default function BookingShow({
                                             }
                                         />
                                     </div>
+                                    {booking.booking_model === 'EVENT_DATE' && (
+                                        <div className="grid gap-2">
+                                            <Label>
+                                                Tanggal selesai (opsional)
+                                            </Label>
+                                            <Input
+                                                type="date"
+                                                value={
+                                                    rescheduleForm.data
+                                                        .local_end_date
+                                                }
+                                                min={
+                                                    rescheduleForm.data
+                                                        .local_date
+                                                }
+                                                onChange={(event) =>
+                                                    rescheduleForm.setData(
+                                                        'local_end_date',
+                                                        event.target.value,
+                                                    )
+                                                }
+                                            />
+                                        </div>
+                                    )}
                                     <div className="grid gap-2">
                                         <Label>Mulai</Label>
                                         <Input

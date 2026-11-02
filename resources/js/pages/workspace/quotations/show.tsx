@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { Send } from 'lucide-react';
 
+import AlertError from '@/components/alert-error';
 import { PageHeader } from '@/components/page-header';
 import { Panel } from '@/components/panel';
 import { StatusBadge } from '@/components/status-badge';
@@ -8,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatDate, formatDateTime, formatMoney } from '@/lib/format';
+import { usePageErrors } from '@/hooks/use-page-errors';
 import type { CurrentWorkspace } from '@/types';
 
 export default function QuotationShow({
@@ -59,6 +61,7 @@ export default function QuotationShow({
         currentWorkspace: CurrentWorkspace;
     };
     const base = `/w/${currentWorkspace.slug}`;
+    const pageErrors = usePageErrors();
 
     const form = useForm({
         items: quotation.items.map((item) => ({
@@ -118,6 +121,12 @@ export default function QuotationShow({
                         </>
                     }
                 />
+                {pageErrors.length > 0 && (
+                    <AlertError
+                        errors={pageErrors}
+                        title="Tindakan tidak dapat diproses"
+                    />
+                )}
 
                 <div className="grid gap-6 lg:grid-cols-[1.5fr_0.8fr]">
                     <Panel title="Rincian penawaran">

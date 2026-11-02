@@ -108,6 +108,14 @@ class QuotationService
         }
 
         return DB::transaction(function () use ($quotation, $actor) {
+            $inquiry = $quotation->inquiry;
+
+            if ($inquiry->status->isImmutableForQuotation()) {
+                throw ValidationException::withMessages([
+                    'quotation' => 'Permintaan ini sudah ditutup dan tidak dapat menerima penawaran baru.',
+                ]);
+            }
+
             Quotation::query()
                 ->where('inquiry_id', $quotation->inquiry_id)
                 ->where('id', '!=', $quotation->id)
@@ -119,8 +127,6 @@ class QuotationService
                 'sent_at' => now(),
                 'valid_until' => $quotation->valid_until ?? now()->addDays(14),
             ]);
-
-            $inquiry = $quotation->inquiry;
 
             if (in_array($inquiry->status, [InquiryStatus::New, InquiryStatus::UnderReview, InquiryStatus::NeedsInformation], true)) {
                 $inquiry->update(['status' => InquiryStatus::Quoted]);

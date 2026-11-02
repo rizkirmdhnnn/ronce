@@ -49,6 +49,6 @@ enum InquiryStatus: string
 
     public function isImmutableForQuotation(): bool
     {
-        return in_array($this, [self::Converted, self::Cancelled, self::Expired], true);
+        return in_array($this, [self::Rejected, self::Converted, self::Cancelled, self::Expired], true);
     }
 }

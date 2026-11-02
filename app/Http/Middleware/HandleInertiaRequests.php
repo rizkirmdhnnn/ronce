@@ -31,8 +31,6 @@ class HandleInertiaRequests extends Middleware
         // Request::user() here would mix global customer identity with staff.
         $user = $request->user('web');
         $context = app(WorkspaceContext::class);
-        $workspace = $context->workspace();
-        $membership = $context->membership();
         $permissions = app(WorkspacePermission::class);
 
         $workspaces = [];
@@ -63,17 +61,22 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user,
                 'customer' => $customer,
             ],
-            'currentWorkspace' => $workspace !== null ? [
+            // Resolved lazily: this middleware runs before the route-level
+            // ResolveWorkspace middleware, so the workspace context is only
+            // available once the response props are actually evaluated.
+            'currentWorkspace' => fn (): ?array => ($workspace = $context->workspace()) !== null ? [
                 'id' => $workspace->id,
                 'name' => $workspace->name,
                 'slug' => $workspace->slug,
                 'timezone' => $workspace->timezone,
                 'currency' => $workspace->currency,
                 'brand_color' => $workspace->brand_color,
-                'role' => $membership?->role->value,
-                'role_label' => $membership?->role->label(),
+                'role' => $context->membership()?->role->value,
+                'role_label' => $context->membership()?->role->label(),
             ] : null,
-            'permissions' => $workspace !== null ? $permissions->capabilitiesFor($membership) : [],
+            'permissions' => fn (): array => $context->hasWorkspace()
+                ? $permissions->capabilitiesFor($context->membership())
+                : [],
             'workspaces' => $workspaces,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

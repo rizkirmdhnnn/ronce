@@ -510,7 +510,9 @@ class PublicRequestService
      */
     protected function answers(Service $service, array $data): array
     {
-        $answers = $data['answers'] ?? [];
+        $answers = collect($data['answers'] ?? [])
+            ->reject(fn ($value) => $value === null || (is_string($value) && trim($value) === ''))
+            ->all();
 
         if ($service->booking_model === BookingModel::ProjectQuote) {
             $answers['project_title'] = $answers['project_title']

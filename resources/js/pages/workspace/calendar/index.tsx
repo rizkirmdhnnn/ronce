@@ -86,7 +86,7 @@ export default function CalendarPage({
                     }
                 />
 
-                <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                     <div className="grid grid-cols-7 border-b border-border/70 bg-muted/40">
                         {weekdays.map((day) => (
                             <div
@@ -123,7 +123,7 @@ export default function CalendarPage({
                                         <Link
                                             key={booking.id}
                                             href={`${base}/bookings/${booking.id}`}
-                                            className="block rounded-md border border-border bg-white px-1.5 py-1 text-[10px] leading-tight shadow-sm hover:border-primary/40"
+                                            className="block rounded-md border border-border bg-card px-1.5 py-1 text-[10px] leading-tight shadow-sm hover:border-primary/40"
                                             title={`${booking.service} · ${booking.customer ?? ''}`}
                                         >
                                             <span className="block font-medium">

@@ -52,7 +52,7 @@ export default function CustomersIndex({
 
                 <form
                     onSubmit={apply}
-                    className="flex gap-2 rounded-xl border border-border bg-white p-3"
+                    className="flex gap-2 rounded-xl border border-border bg-card p-3"
                 >
                     <div className="relative flex-1">
                         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -75,7 +75,7 @@ export default function CustomersIndex({
                         description="Profil pelanggan dibuat otomatis saat permintaan masuk, atau dapat muncul dari data historis."
                     />
                 ) : (
-                    <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                         <div className="divide-y divide-border/70">
                             {customers.data.map((customer) => (
                                 <Link

@@ -66,7 +66,7 @@ export default function JobsIndex({
 
                 <form
                     onSubmit={apply}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-white p-3 sm:flex-row"
+                    className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3 sm:flex-row"
                 >
                     <div className="relative flex-1">
                         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -80,7 +80,7 @@ export default function JobsIndex({
                     <select
                         name="status"
                         defaultValue={filters.status}
-                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                     >
                         <option value="">Semua status</option>
                         {statuses.map((status) => (
@@ -114,7 +114,7 @@ export default function JobsIndex({
                             <Link
                                 key={job.id}
                                 href={`${base}/jobs/${job.id}`}
-                                className="rounded-xl border border-border bg-white p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md"
+                                className="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/40 hover:shadow-md"
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <div>

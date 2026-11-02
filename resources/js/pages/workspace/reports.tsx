@@ -143,7 +143,7 @@ export default function ReportsPage({
                     </Panel>
                 </div>
 
-                <div className="rounded-xl border border-border bg-white p-5 text-xs text-muted-foreground">
+                <div className="rounded-xl border border-border bg-card p-5 text-xs text-muted-foreground">
                     <p className="font-medium text-foreground">
                         Definisi metrik
                     </p>

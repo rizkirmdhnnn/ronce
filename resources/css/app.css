@@ -87,14 +87,20 @@
     --chart-4: #306e9b;
     --chart-5: #b66a1c;
     --radius: 0.75rem;
-    --sidebar: #142b3a;
-    --sidebar-foreground: #eaf2f0;
-    --sidebar-primary: #56d2bd;
-    --sidebar-primary-foreground: #142b3a;
-    --sidebar-accent: rgba(255, 255, 255, 0.08);
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: rgba(255, 255, 255, 0.12);
-    --sidebar-ring: #56d2bd;
+    /*
+     * The console sidebar is a light surface that sits on the same plane as
+     * the content area, separated by a hairline border rather than by a dark
+     * block. Active state uses the brand teal as a tint, so the navigation
+     * reads as part of the product instead of a separate chrome.
+     */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #263640;
+    --sidebar-primary: #107b72;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #e6f7f3;
+    --sidebar-accent-foreground: #0b3b37;
+    --sidebar-border: #e3ebe9;
+    --sidebar-ring: #107b72;
 }
 
 .dark {
@@ -122,13 +128,13 @@
     --chart-3: #306e9b;
     --chart-4: #107b72;
     --chart-5: #b44747;
-    --sidebar: #0b1923;
-    --sidebar-foreground: #eaf2f0;
+    --sidebar: #101f29;
+    --sidebar-foreground: #e7efee;
     --sidebar-primary: #56d2bd;
-    --sidebar-primary-foreground: #142b3a;
-    --sidebar-accent: rgba(255, 255, 255, 0.08);
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --sidebar-primary-foreground: #0b1923;
+    --sidebar-accent: rgba(86, 210, 189, 0.14);
+    --sidebar-accent-foreground: #d8f5ee;
+    --sidebar-border: rgba(255, 255, 255, 0.1);
     --sidebar-ring: #56d2bd;
 }
 

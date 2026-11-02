@@ -510,9 +510,18 @@ class PublicRequestService
      */
     protected function answers(Service $service, array $data): array
     {
-        $answers = collect($data['answers'] ?? [])
-            ->reject(fn ($value) => $value === null || (is_string($value) && trim($value) === ''))
-            ->all();
+        $raw = $data['answers'] ?? [];
+
+        if (! is_array($raw)) {
+            $raw = [];
+        }
+
+        /** @var array<string, mixed> $answers */
+        $answers = array_filter(
+            $raw,
+            fn (mixed $value): bool => $value !== null
+                && ! (is_string($value) && trim($value) === ''),
+        );
 
         if ($service->booking_model === BookingModel::ProjectQuote) {
             $answers['project_title'] = $answers['project_title']

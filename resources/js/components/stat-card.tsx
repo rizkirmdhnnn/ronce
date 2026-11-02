@@ -14,7 +14,7 @@ export function StatCard({
     href?: string;
 }) {
     const content = (
-        <div className="rounded-xl border border-border bg-white p-5 shadow-sm transition hover:border-primary/30">
+        <div className="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-primary/30">
             <div className="flex items-start justify-between gap-3">
                 <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                     {label}

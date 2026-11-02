@@ -61,7 +61,7 @@ export default function BookingsIndex({
 
                 <form
                     onSubmit={apply}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-white p-3 sm:flex-row"
+                    className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3 sm:flex-row"
                 >
                     <div className="relative flex-1">
                         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -75,7 +75,7 @@ export default function BookingsIndex({
                     <select
                         name="status"
                         defaultValue={filters.status}
-                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                     >
                         <option value="">Semua status</option>
                         {statuses.map((status) => (
@@ -96,7 +96,7 @@ export default function BookingsIndex({
                         description="Booking muncul setelah permintaan dari halaman publik dibuat atau penawaran diterima."
                     />
                 ) : (
-                    <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                         <div className="divide-y divide-border/70">
                             {bookings.data.map((booking) => (
                                 <Link

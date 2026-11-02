@@ -130,7 +130,7 @@ export function CustomerRequestView({
 
     return (
         <div className="space-y-6">
-            <section className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+            <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
                 <div
                     className="px-6 py-8 text-white"
                     style={{
@@ -278,7 +278,7 @@ export function CustomerRequestView({
                     {payload.quotations.map((quotation) => (
                         <div
                             key={quotation.id}
-                            className="rounded-2xl border border-border bg-white p-5 shadow-sm"
+                            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
                         >
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div>
@@ -377,7 +377,7 @@ export function CustomerRequestView({
             {payload.booking && (
                 <section className="space-y-4">
                     <h2 className="text-lg font-semibold">Booking</h2>
-                    <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <p className="font-semibold">
                                 {payload.booking.reference}
@@ -503,7 +503,7 @@ export function CustomerRequestView({
             )}
 
             {business.phone && (
-                <div className="flex items-center gap-2 rounded-xl border border-border bg-white p-4 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
                     <FileText className="size-4 text-primary" />
                     Butuh bantuan? Hubungi {business.name} di {business.phone}.
                 </div>

@@ -136,7 +136,7 @@ export default function TeamPage({
                                                             event.target.value,
                                                         )
                                                     }
-                                                    className="h-8 rounded-md border border-input bg-white px-2 text-xs"
+                                                    className="h-8 rounded-md border border-input bg-card px-2 text-xs"
                                                 >
                                                     {roles.map((role) => (
                                                         <option
@@ -189,7 +189,7 @@ export default function TeamPage({
                                 <div className="grid gap-2">
                                     <Label>Peran</Label>
                                     <select
-                                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                         value={inviteForm.data.role}
                                         onChange={(event) =>
                                             inviteForm.setData(
@@ -260,7 +260,7 @@ export default function TeamPage({
                             )}
                         </Panel>
 
-                        <div className="rounded-xl border border-border bg-white p-5 text-xs text-muted-foreground">
+                        <div className="rounded-xl border border-border bg-card p-5 text-xs text-muted-foreground">
                             <p className="flex items-center gap-2 font-medium text-foreground">
                                 <Mail className="size-4 text-primary" />
                                 Batas anggota

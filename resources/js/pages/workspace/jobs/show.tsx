@@ -183,7 +183,7 @@ export default function JobShow({
                                                 event.target.value,
                                             )
                                         }
-                                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     >
                                         <option value="">Ubah status</option>
                                         {allowedTransitions.map(
@@ -439,7 +439,7 @@ export default function JobShow({
                                                 event.target.value,
                                             )
                                         }
-                                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     >
                                         <option value="INTERNAL">
                                             Internal
@@ -710,7 +710,7 @@ export default function JobShow({
                                                 event.target.value,
                                             )
                                         }
-                                        className="h-9 flex-1 rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 flex-1 rounded-md border border-input bg-card px-3 text-sm"
                                         required
                                     >
                                         <option value="">Pilih anggota</option>

@@ -1,11 +1,17 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "ronce/service-business-os",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "RONCE — open-source multi-tenant Service Business OS for booking, quotation, jobs, invoicing and payments.",
     "keywords": [
         "laravel",
-        "framework"
+        "inertia",
+        "react",
+        "saas",
+        "booking",
+        "invoicing",
+        "multi-tenant",
+        "service-business"
     ],
     "license": "MIT",
     "require": {

@@ -8,9 +8,9 @@ export default function AppLogo() {
             </div>
             <div className="ml-1 grid flex-1 text-left">
                 <span className="truncate text-[15px] leading-tight font-semibold tracking-tight text-sidebar-foreground">
-                    ronce<span className="text-sidebar-primary">.</span>
+                    ronce<span className="text-primary">.</span>
                 </span>
-                <span className="truncate text-[10px] tracking-[0.18em] text-sidebar-foreground/60 uppercase">
+                <span className="truncate text-[10px] tracking-[0.18em] text-muted-foreground uppercase">
                     Service Business OS
                 </span>
             </div>

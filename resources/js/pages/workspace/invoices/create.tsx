@@ -125,7 +125,7 @@ export default function InvoiceCreate({
                 />
 
                 <form onSubmit={submit} className="mt-6 space-y-6">
-                    <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                         <h2 className="text-sm font-semibold">
                             Sumber & pelanggan
                         </h2>
@@ -133,7 +133,7 @@ export default function InvoiceCreate({
                             <div className="grid gap-2">
                                 <Label>Pelanggan</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.workspace_customer_id}
                                     onChange={(event) =>
                                         form.setData(
@@ -160,7 +160,7 @@ export default function InvoiceCreate({
                             <div className="grid gap-2">
                                 <Label>Booking terkait</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.booking_id}
                                     onChange={(event) =>
                                         selectBooking(event.target.value)
@@ -181,7 +181,7 @@ export default function InvoiceCreate({
                             <div className="grid gap-2">
                                 <Label>Pekerjaan terkait</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.job_id}
                                     onChange={(event) =>
                                         selectJob(event.target.value)
@@ -213,7 +213,7 @@ export default function InvoiceCreate({
                         </div>
                     </div>
 
-                    <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                         <div className="flex items-center justify-between">
                             <h2 className="text-sm font-semibold">
                                 Baris invoice
@@ -361,7 +361,7 @@ export default function InvoiceCreate({
                         </div>
                     </div>
 
-                    <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div>
                                 <h2 className="text-sm font-semibold">
@@ -487,7 +487,7 @@ export default function InvoiceCreate({
                         )}
                     </div>
 
-                    <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                         <Label>Catatan invoice</Label>
                         <textarea
                             className="mt-2 min-h-20 w-full rounded-md border border-input px-3 py-2 text-sm"

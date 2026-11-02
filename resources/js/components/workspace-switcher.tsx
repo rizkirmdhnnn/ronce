@@ -34,20 +34,20 @@ export function WorkspaceSwitcher() {
             <DropdownMenuTrigger asChild>
                 <button
                     type="button"
-                    className="flex w-full items-center gap-2 rounded-lg border border-sidebar-border bg-white/5 px-2.5 py-2 text-left transition hover:bg-white/10"
+                    className="flex w-full items-center gap-2.5 rounded-lg border border-sidebar-border bg-background/60 px-2.5 py-2 text-left transition-colors hover:border-sidebar-primary/30 hover:bg-sidebar-accent/60 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
                 >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-[11px] font-bold text-sidebar-primary-foreground">
                         {currentWorkspace.name.slice(0, 2).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-sidebar-foreground">
+                        <span className="block truncate text-sm font-semibold text-sidebar-foreground">
                             {currentWorkspace.name}
                         </span>
-                        <span className="block truncate text-[11px] text-sidebar-foreground/60">
+                        <span className="block truncate text-[11px] text-muted-foreground">
                             {currentWorkspace.role_label}
                         </span>
                     </span>
-                    <ChevronsUpDown className="size-4 shrink-0 text-sidebar-foreground/60" />
+                    <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-64">

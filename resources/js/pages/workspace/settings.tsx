@@ -214,7 +214,7 @@ export default function WorkspaceSettings({
                             <div className="grid gap-2">
                                 <Label>Zona waktu</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.timezone}
                                     onChange={(event) =>
                                         form.setData(
@@ -237,7 +237,7 @@ export default function WorkspaceSettings({
                             <div className="grid gap-2">
                                 <Label>Mata uang</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.currency}
                                     onChange={(event) =>
                                         form.setData(

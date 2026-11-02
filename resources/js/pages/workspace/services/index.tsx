@@ -71,7 +71,7 @@ export default function ServicesIndex({
                     }
                 />
 
-                <div className="rounded-xl border border-border bg-white p-4 text-sm">
+                <div className="rounded-xl border border-border bg-card p-4 text-sm">
                     <span className="font-medium">
                         {usage.services} /{' '}
                         {usage.service_limit === -1
@@ -101,7 +101,7 @@ export default function ServicesIndex({
                         {services.map((service) => (
                             <div
                                 key={service.id}
-                                className="rounded-xl border border-border bg-white p-5 shadow-sm"
+                                className="rounded-xl border border-border bg-card p-5 shadow-sm"
                             >
                                 <div className="flex items-start justify-between gap-3">
                                     <div>

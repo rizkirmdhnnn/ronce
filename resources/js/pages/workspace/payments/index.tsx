@@ -85,7 +85,7 @@ export default function PaymentsIndex({
                     />
                 )}
 
-                <section className="rounded-xl border border-border bg-white shadow-sm">
+                <section className="rounded-xl border border-border bg-card shadow-sm">
                     <div className="border-b border-border/70 px-5 py-4">
                         <h2 className="text-sm font-semibold">
                             Menunggu verifikasi
@@ -178,7 +178,7 @@ export default function PaymentsIndex({
                     )}
                 </section>
 
-                <section className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                <section className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                     <div className="border-b border-border/70 px-5 py-4">
                         <h2 className="text-sm font-semibold">
                             Pembayaran terbaru

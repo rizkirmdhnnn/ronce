@@ -608,7 +608,7 @@ export default function InquiryShow({
                                     className="space-y-3 p-5"
                                 >
                                     <select
-                                        className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"
                                         value={statusForm.data.status}
                                         onChange={(event) =>
                                             statusForm.setData(

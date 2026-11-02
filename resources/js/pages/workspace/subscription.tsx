@@ -118,7 +118,7 @@ export default function SubscriptionPage({
                         return (
                             <div
                                 key={key}
-                                className={`rounded-2xl border bg-white p-5 shadow-sm ${active ? 'border-primary ring-1 ring-primary/20' : 'border-border'}`}
+                                className={`rounded-2xl border bg-card p-5 shadow-sm ${active ? 'border-primary ring-1 ring-primary/20' : 'border-border'}`}
                             >
                                 <div className="flex items-center justify-between">
                                     <h2 className="text-lg font-semibold">

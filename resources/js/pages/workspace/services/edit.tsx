@@ -291,7 +291,7 @@ export default function ServiceEdit({
                             <div className="grid gap-2">
                                 <Label>Model booking</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.booking_model}
                                     onChange={(event) =>
                                         form.setData(
@@ -332,7 +332,7 @@ export default function ServiceEdit({
                             <div className="grid gap-2">
                                 <Label>Tampilan harga</Label>
                                 <select
-                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                     value={form.data.price_display_mode}
                                     onChange={(event) =>
                                         form.setData(
@@ -820,7 +820,7 @@ export default function ServiceEdit({
                                         }
                                     />
                                     <select
-                                        className="h-9 rounded-md border border-input bg-white px-2 text-sm"
+                                        className="h-9 rounded-md border border-input bg-card px-2 text-sm"
                                         value={field.type}
                                         onChange={(event) =>
                                             form.setData(
@@ -952,7 +952,7 @@ export default function ServiceEdit({
                                     className="grid gap-2 rounded-lg border border-border p-3 sm:grid-cols-[1fr_150px_150px_36px]"
                                 >
                                     <select
-                                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                         value={rule.day_of_week}
                                         onChange={(event) =>
                                             form.setData(

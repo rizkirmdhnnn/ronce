@@ -60,7 +60,7 @@ export default function InquiriesIndex({
 
                 <form
                     onSubmit={search}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-white p-3 sm:flex-row"
+                    className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3 sm:flex-row"
                 >
                     <div className="relative flex-1">
                         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -74,7 +74,7 @@ export default function InquiriesIndex({
                     <select
                         name="status"
                         defaultValue={filters.status}
-                        className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                        className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                     >
                         <option value="">Semua status</option>
                         {statuses.map((status) => (
@@ -102,7 +102,7 @@ export default function InquiriesIndex({
                         }
                     />
                 ) : (
-                    <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
                         <div className="hidden grid-cols-[1.2fr_1fr_1fr_0.8fr_0.9fr] gap-4 border-b border-border/70 bg-muted/40 px-5 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase md:grid">
                             <span>Permintaan</span>
                             <span>Pelanggan</span>

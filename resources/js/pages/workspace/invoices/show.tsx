@@ -493,7 +493,7 @@ export default function InvoiceShow({
                                             <div className="grid gap-2">
                                                 <Label>Metode</Label>
                                                 <select
-                                                    className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+                                                    className="h-9 rounded-md border border-input bg-card px-3 text-sm"
                                                     value={
                                                         paymentForm.data.method
                                                     }
